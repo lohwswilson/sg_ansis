@@ -1,0 +1,33 @@
+<odoo>
+    <data>
+        <template id="external_layout_bold_ansis" inherit_id="web.external_layout_bold">
+            <xpath expr="//div[hasclass('o_clean_header')]" position="replace">
+                <div class="row">
+                    <div class="col-6">
+                        <img t-if="company.logo" t-att-src="'/web/image/res.company/%s/logo' % company.id" alt="Logo" />
+                    </div>
+                    <div class="col-6 text-end" name="company_address">
+                        <ul class="list-unstyled">
+                            <li>
+                                <t t-if="company.name">
+                                    <strong>
+                                        <span class="text-end" t-field="company.name" />
+                                    </strong>
+                                </t>
+                            </li>
+                            <li t-if="forced_vat or company.vat">
+                                <t t-esc="company.country_id.vat_label or 'GST No'" /> : <span
+                                    t-if="forced_vat" t-esc="forced_vat" />
+                                    <span t-else=""
+                                    t-field="company.vat" />
+                            </li>
+                            <li t-if="company.website">
+                                <span t-field="company.website" />
+                            </li>
+                        </ul>
+                    </div>
+                </div>   
+            </xpath>
+        </template> 
+    </data>
+</odoo>

@@ -1,0 +1,13 @@
+<odoo>
+    <data>
+        <!-- Add a disclaimer line to the invoice document -->
+        <template id="ansis_report_invoice_note" inherit_id="account.report_invoice_document">
+            <!-- Insert inside the payment_term section near the bottom of the invoice -->
+            <xpath expr="//div[@id='payment_term']" position="inside">
+                <div class="mt-2">
+                    <p class="text-muted fst-italic">This is computer generated invoice and require no signature.</p>
+                </div>
+            </xpath>
+        </template>
+    </data>
+</odoo>
